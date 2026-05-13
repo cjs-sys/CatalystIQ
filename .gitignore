@@ -1,0 +1,49 @@
+# --- Secrets & local env (keep *.example committed) ---
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# --- Python / backend ---
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg
+
+# --- Node / Next.js (frontend) ---
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# --- Optional: local Vercel link (machine-specific) ---
+.vercel/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- Certs / misc ---
+*.pem
+coverage/

@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07070a;
+  --foreground: #f4f4f6;
+  --foreground-muted: #a1a1aa;
+  --surface: rgba(22, 22, 27, 0.78);
+  --surface-muted: rgba(26, 26, 32, 0.55);
+  --surface-hover: rgba(43, 43, 51, 0.55);
+  --surface-elevated: rgba(32, 32, 39, 0.92);
+  --border: rgba(63, 63, 70, 0.38);
+  --border-strong: rgba(82, 82, 91, 0.55);
+  --border-hover: rgba(113, 113, 122, 0.5);
+  --accent: #2dd4bf;
+  --accent-2: #14b8a6;
+  --accent-glow: rgba(45, 212, 191, 0.22);
+  --accent-muted: rgba(45, 212, 191, 0.14);
+  --accent-foreground: #022c28;
+  --ring: rgba(45, 212, 191, 0.5);
+  --shadow-card:
+    0 0 0 1px rgba(255, 255, 255, 0.045) inset, 0 28px 56px -32px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset, 0 36px 64px -28px rgba(0, 0, 0, 0.72);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-app-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-app-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-app-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.35);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-animate-spin {
+    animation: none !important;
+  }
+}
+
+.app-backdrop {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      ellipse 130% 90% at 50% -45%,
+      rgba(45, 212, 191, 0.11),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 100% -10%,
+      rgba(99, 102, 241, 0.08),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 0% 100%,
+      rgba(251, 191, 36, 0.04),
+      transparent 45%
+    ),
+    linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.02) 0%,
+        transparent 28%,
+        transparent 100%
+      );
+}
+
+.ce-grid-mask {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 88% 70% at 50% -8%, black 38%, transparent 72%);
+}
+
+.ce-header-rule {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(45, 212, 191, 0.45),
+    rgba(99, 102, 241, 0.35),
+    transparent
+  );
+  height: 1px;
+  opacity: 0.55;
+}
+
+.ce-prose-markdown article {
+  --tw-prose-body: var(--foreground-muted);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-links: var(--accent);
+}
+
+/* Chart crosshair ribbon */
+.ce-chart-shell {
+  background: linear-gradient(180deg, rgba(18, 18, 21, 0.98), rgba(7, 7, 10, 0.99));
+}
+
+.ce-glow-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(45, 212, 191, 0.35),
+    rgba(52, 211, 153, 0.2),
+    transparent
+  );
+  filter: blur(0.5px);
+}
